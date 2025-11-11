@@ -1,0 +1,437 @@
+/* Importar la fuente Poppins desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* RESET BÁSICO Y ESTILO BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- VARIABLES DE COLOR (DARK MODE) --- */
+:root {
+    /* Color de contraste brillante */
+    --primary-color: #1e90ff; /* Azul dodger */
+    
+    /* Colores del Dark Mode */
+    --background-dark: #121212; /* Negro muy oscuro (estándar en Dark Mode) */
+    --background-card: #1f1f1f; /* Fondo de tarjetas un poco más claro que el fondo principal */
+    --text-light: #e0e0e0; /* Texto gris claro */
+    --text-secondary: #aaaaaa; /* Texto secundario gris */
+    
+    /* Sombras y Borders */
+    --secondary-color: #343a40; 
+    --shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.5); /* Sombra más oscura */
+    --border-color: #333333;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-light); /* Aplicar el texto claro */
+    background-color: var(--background-dark); /* Aplicar el fondo oscuro */
+    transition: background-color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s, opacity 0.3s;
+}
+
+a:hover {
+    color: var(--primary-color);
+    opacity: 0.8;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--text-light); /* Asegurar que los títulos sean claros */
+}
+
+/* 1. ESTILO DEL ENCABEZADO (Header) */
+.main-header {
+    background-color: var(--background-card); 
+    box-shadow: var(--shadow-dark); 
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header.scrolled .logo-img {
+    max-height: 40px; /* Mantener la proporción reducida al hacer scroll */
+}
+/* ... otros estilos del header y logo ... */
+
+.logo {
+    /* Este estilo anterior era para texto. Ahora definiremos el tamaño de la imagen dentro. */
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* NUEVO ESTILO: Dimensiones para la imagen del logo */
+.logo-img {
+    max-height: 45px; /* Aumentamos ligeramente para un mejor equilibrio visual */
+    width: auto; 
+    vertical-align: middle; 
+}
+/* --- NUEVOS ESTILOS PARA LA MARCA AGRUPADA --- */
+
+.brand-container {
+    display: flex; 
+    align-items: center; 
+    gap: 15px; /* Ajusta este valor si el espacio entre logo y texto es mucho */
+}
+
+.brand-text {
+    /* CAMBIO CLAVE: Reducimos el tamaño de la fuente para que se ajuste al logo */
+    font-size: 1.4em; /* ¡Prueba con 1.3em o 1.2em si todavía se ve grande! */
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Poppins', sans-serif; 
+}
+
+.main-header.scrolled .logo-img {
+    max-height: 35px; /* Opcional: hacerlo un poco más pequeño cuando se hace scroll */
+}
+
+/* ... el resto de tu CSS ... */
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 30px;
+}
+
+.main-nav a {
+    color: var(--text-light); /* El texto de la navegación debe ser claro */
+    font-weight: 400;
+    padding: 5px 0;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+
+/* 2. SECCIÓN HERO (La bienvenida grande) */
+.hero-section {
+    background-color: var(--background-gray); /* Fondo gris claro más suave */
+    text-align: center;
+    padding: 120px 5%; /* Aún más espacio para el impacto */
+}
+
+.hero-section {
+    background-color: var(--background-dark); 
+    text-align: center;
+    padding: 120px 5%;
+}
+
+.subtitle {
+    color: var(--text-secondary); /* Subtítulo con un gris más suave */
+    font-size: 1.3em;
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px; /* Bordes muy redondeados (Pill shape) */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-out; /* MÁS FLUIDO */
+}
+
+.cta-button:hover {
+    background-color: #006ddb; /* Un poco más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Pequeño efecto de "elevación" */
+    text-decoration: none;
+}
+
+
+/* 3. SECCIÓN
+/* --- ESTILO DE IMAGEN DE PERFIL PROFESIONAL --- */
+
+.profile-image {
+    /* Dimensiones */
+    width: 180px; 
+    height: 180px; 
+    
+    /* Forma y Posición */
+    display: block; /* Para centrarla bien */
+    margin: 0 auto 30px auto; /* Centra la imagen y añade espacio abajo */
+    border-radius: 50%; /* Esto la hace circular */
+    object-fit: cover; /* Asegura que la imagen llene el círculo sin distorsionarse */
+    
+    /* Efectos Visuales (muy pro) */
+    border: 5px solid var(--primary-color); /* Borde con tu color principal */
+    box-shadow: 0 0 0 8px rgba(30, 144, 255, 0.2); /* Anillo de sombra exterior suave */
+    transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05) rotate(2deg); /* Pequeño efecto al pasar el mouse */
+}
+
+/* Ajuste del Hero Section: necesitamos mover la imagen arriba para que quede entre el H1 y el subtítulo */
+.hero-section {
+    /* ... otros estilos de hero-section ... */
+    display: flex; /* Usamos Flexbox para control de orden */
+    flex-direction: column; /* Apilar elementos verticalmente */
+    align-items: center; /* Centrar elementos horizontalmente */
+    justify-content: center;
+}
+
+/* PARTE MINECRAFT */
+/* --- ESTILO PARA LA TARJETA CON IMAGEN DE FONDO --- */
+
+.minecraft-card {
+    background-color: transparent !important; /* Forzamos la transparencia del fondo */
+    
+    /* PROPIEDADES DE LA IMAGEN DE FONDO */
+    background-image: url('minecraft_bg.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    min-height: 200px; /* Le damos una altura mínima para que la imagen se vea bien */
+    
+    position: relative; 
+    overflow: hidden; 
+    color: var(--text-light); 
+}
+
+
+/* Pseudo-elemento para el efecto de Oscurecimiento (Overlay) */
+.minecraft-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Crear una capa de negro semi-transparente sobre la imagen */
+    background-color: rgba(2, 38, 53, 0.55); 
+    border-radius: 12px; 
+    z-index: 1; 
+}
+
+/* Mover todo el contenido (texto) hacia adelante */
+.minecraft-card h3, 
+.minecraft-card p, 
+.minecraft-card .download-link {
+    position: relative;
+    z-index: 2; 
+    color: var(--text-light) !important;
+}
+/* Estilo para el enlace de descarga (para que no parezca un enlace normal) */
+.download-link {
+    font-weight: 00;
+    color: var(--primary-color) !important; /* Usar tu color primario (azul) */
+    /*text-decoration: underline;     Puedes quitarlo si no quieres que se subraye */
+}
+
+
+/* --- NUEVOS ESTILOS PROFESIONALES --- */
+
+/* Estilo para el encabezado cuando el usuario hace scroll (conectado a script.js) */
+.main-header.scrolled {
+    background-color: rgba(31, 31, 31, 0.95); /* Fondo ligeramente transparente oscuro */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px); 
+}
+
+/* 6. ESTILO DE LA SECCIÓN DE SERVICIOS/HABILIDADES */
+.skills-section {
+    background-color: var(--background-light); /* Fondo blanco */
+    padding: 80px 5%;
+    max-width: 1200px; /* Un poco más de ancho para contenido en cuadrícula */
+    margin: 0 auto;
+    text-align: center;
+}
+
+.skills-section h2 {
+    margin-bottom: 50px;
+    font-size: 2.5em;
+    color: var(--primary-color);
+}
+
+/* Diseño de cuadrícula (Grid) para las tarjetas de habilidad */
+.skills-grid {
+    display: grid;
+    /* Crear 3 columnas de igual ancho, con un mínimo de 300px por columna */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; /* Espacio entre las tarjetas */
+    margin-top: 30px;
+}
+
+.skill-card {
+    background-color: var(--background-card); /* Fondo de tarjeta más claro */
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease-in-out;
+    border: 1px solid var(--border-color);
+}
+
+.skill-card:hover {
+    transform: translate3d(0, -8px, 0); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); 
+    background-color: var(--background-card);
+}
+
+/* El mismo ajuste para .content-item */
+.content-item {
+    background-color: var(--background-card);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+    margin-bottom: 30px;
+    will-change: transform, box-shadow;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease-in-out; 
+}
+
+.content-item:hover {
+    transform: translate3d(0, -5px, 0); 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.skill-card p {
+    color: var(--text-secondary);
+}
+
+/* Ajuste de Responsivo: Asegurar que el hero section no sea demasiado grande en pantallas muy anchas */
+@media (min-width: 1400px) {
+    .hero-section {
+        padding: 150px 5%;
+    }
+}
+
+
+
+/* --- 7. SECCIÓN DE CONTACTO Y FORMULARIO --- */
+
+.contact-section {
+    padding: 80px 5%;
+    max-width: 700px; /* Limitar el ancho para que el formulario se vea bien */
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-section h2 {
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    color: var(--primary-color);
+}
+
+.contact-form {
+    background-color: var(--background-card); 
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-dark); 
+    text-align: left; /* Alinear el contenido del formulario a la izquierda */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block; /* La etiqueta ocupa su propia línea */
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color); /* Borde sutil oscuro */
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1em;
+    background-color: var(--background-dark); /* Fondo de campo oscuro */
+    color: var(--text-light); /* Texto de entrada claro */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color); /* Resaltar al hacer clic */
+    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.3);
+    outline: none; /* Quitar el contorno predeterminado del navegador */
+}
+
+/* Reutilizamos el estilo del botón CTA para el botón de enviar */
+.contact-form .cta-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+
+
+
+/* PARTE DE SERVICIOS */
+/* --- AJUSTE PARA PÁGINAS INDIVIDUALES (COMO contacto.html) --- */
+.page-content {
+    /* Añadir espacio superior para que el contenido no quede pegado al header fijo */
+    padding-top: 100px !important; 
+    padding-bottom: 80px !important;
+    min-height: 85vh; /* Asegurar que la página sea lo suficientemente alta */
+}
+.servicio-content {
+/* Dimensiones (mantener si son las que quieres) */
+    width: 400px; 
+    height: 400px; 
+    
+    /* CAMBIO CLAVE: Cambia 50% por un valor pequeño o 0 */
+    border-radius: 0px; /* Bordes ligeramente redondeados (look moderno) */
+    /* o usa: border-radius: 0; para un cuadrado perfecto. */
+    
+    object-fit: cover; 
+    display: block; 
+    margin: 0 auto 30px auto; 
+    transition: transform 0.3s ease;
+}
+.construction-message {
+    /* Ocupar toda el área visible */
+    height: 80vh; 
+    width: 100%;
+    
+    /* CLAVE PARA CENTRAR TODO (Vertical y Horizontal) */
+    display: flex; 
+    flex-direction: column; /* Apilar H1 y P verticalmente */
+    justify-content: center; /* Centrar verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+    
+    /* Estilo de texto */
+    text-align: center;
+    color: var(--text-light); 
+    background-color: var(--background-dark);
+}
+
+.construction-message h1 {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.construction-message p {
+    font-size: 1.5em;
+    color: var(--text-secondary);
+}
